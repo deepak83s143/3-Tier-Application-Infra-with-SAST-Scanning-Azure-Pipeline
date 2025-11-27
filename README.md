@@ -180,3 +180,26 @@ Examples include:
 - Designed for IaC repeatability
 - Suitable for multi-environment deployments (dev/stg/prod)
 - Scalable due to isolated Terraform modules
+
+
+👉 **Follow me on** <br>
+
+<table>
+  <tr>
+    <td>
+      <a href="https://github.com/deepak83s143">
+        <img src="https://cdn-icons-png.flaticon.com/128/3291/3291695.png" alt="GitHub" width="15"/>
+      </a>
+    </td>
+    <td>
+      <a href="https://www.linkedin.com/in/deepak83s143/">
+        <img src="https://cdn-icons-png.flaticon.com/128/3536/3536505.png" alt="LinkedIn" width="15"/>
+      </a>
+    </td>
+    <td>
+      <a href="https://www.youtube.com/@MademiTech">
+        <img src="https://cdn-icons-png.flaticon.com/128/3670/3670147.png" alt="YouTube" width="15"/>
+      </a>
+    </td>
+  </tr>
+</table>
