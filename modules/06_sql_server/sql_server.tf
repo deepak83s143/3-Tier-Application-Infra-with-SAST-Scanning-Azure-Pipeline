@@ -1,16 +1,3 @@
-data "azurerm_key_vault" "mademi-kv" {
-  name = "mademi-kv"
-  resource_group_name = "mademi-rg"
-}
-data "azurerm_key_vault_secret" "adminuname" {
-  name = "db-admin-uname"
-  key_vault_id = data.azurerm_key_vault.mademi-kv.id
-}
-data "azurerm_key_vault_secret" "adminpass" {
-  name = "db-admin-pass"
-  key_vault_id = data.azurerm_key_vault.mademi-kv.id
-}
-
 resource "azurerm_mssql_server" "db_server_create" {
   for_each = var.db_server
   name = each.value.name
@@ -23,14 +10,6 @@ resource "azurerm_mssql_server" "db_server_create" {
    
 }
 
-variable "db_server" {
-  type = map(object({
-    name = string
-    resource_group_name = string
-    location = string
-    version = string
-  }))
-}
 
 output "db_server_ids" {
   value = { for k, v in azurerm_mssql_server.db_server_create : k => v.id}

@@ -1,8 +1,4 @@
 
-data "azurerm_public_ip" "pip_details" {
-  name = "mdm-pip1"
-  resource_group_name = "deepak"
-}
 resource "azurerm_network_interface" "net_interface" {
   for_each = var.net_interface_create
   name = each.value.name

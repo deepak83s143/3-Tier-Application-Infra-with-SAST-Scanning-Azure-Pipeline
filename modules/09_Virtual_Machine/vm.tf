@@ -1,18 +1,3 @@
-data "azurerm_key_vault" "mademi-kv" {
-    name = "mademi-kv"
-    resource_group_name = "mademi-rg"
-}
-
-data "azurerm_key_vault_secret" "vm_uname" {
-  name = "user-name"
-  key_vault_id = data.azurerm_key_vault.mademi-kv.id
-}
-
-data "azurerm_key_vault_secret" "vm_pass" {
-  name = "user-pass"
-  key_vault_id = data.azurerm_key_vault.mademi-kv.id
-}
-
 resource "azurerm_linux_virtual_machine" "vm_create" {
   for_each = var.vm_details
   name = each.value.vm_name
@@ -36,22 +21,3 @@ resource "azurerm_linux_virtual_machine" "vm_create" {
 }
 
 
-variable "vm_details" {
-  type = map(object({
-    vm_name = string
-    size = string
-    disable_password_authentication = bool
-    storage_account_type = string
-    caching = string
-    publisher = string
-    offer = string
-    sku = string
-    version = string
-    interface_key  = string
-    interface_index = number
-  }))
-}
-
-variable "interface_key" {
-  type = map(string)
-}
