@@ -1,0 +1,108 @@
+trigger:
+  - main
+  - feature/*
+
+pool:
+  name: mademitech
+
+stages:
+  - stage: Integration
+    displayName: Integration
+    jobs:
+      - job: FirstJob
+        displayName: FirstJob
+        steps:
+          - task: TerraformTask@5
+            displayName: Code_Initialize
+            inputs:
+              provider: 'azurerm'
+              command: 'init'
+              workingDirectory: '$(System.DefaultWorkingDirectory)/main'
+              backendServiceArm: 'manya-spn'
+              backendAzureRmResourceGroupName: 'mademi-rg'
+              backendAzureRmStorageAccountName: 'mademistg1'
+              backendAzureRmContainerName: 'mdmstatefiles'
+              backendAzureRmKey: 'assignement3.terraform.tfstate'
+          - task: TerraformTask@5
+            displayName: Code_Validation
+            inputs:
+              provider: 'azurerm'
+              command: 'validate'
+              workingDirectory: '$(System.DefaultWorkingDirectory)/main'
+  - stage: SanityCheck
+    displayName: SanityCheck
+    jobs:
+      - job: SacnityCheck
+        displayName: SacnityCheck
+        steps:
+          - task: tfsec@1
+            inputs:
+              version: 'v1.26.0'
+              debug: true
+              dir: '$(System.DefaultWorkingDirectory)/main'
+          - task: CmdLine@2
+            inputs:
+              script: 'cd main && ls && tflint --recursive'
+  - stage: CodePlaning
+    displayName: CodePlaning
+    jobs:
+      - job: CodePlaning
+        displayName: COde_Planning
+        steps:
+          - task: TerraformTask@5
+            displayName: Code_Initialize
+            inputs:
+              provider: 'azurerm'
+              command: 'init'
+              workingDirectory: '$(System.DefaultWorkingDirectory)/main'
+              backendServiceArm: 'manya-spn'
+              backendAzureRmResourceGroupName: 'mademi-rg'
+              backendAzureRmStorageAccountName: 'mademistg1'
+              backendAzureRmContainerName: 'mdmstatefiles'
+              backendAzureRmKey: 'assignement3.terraform.tfstate'
+          - task: TerraformTask@5
+            displayName: COde_Planning
+            inputs:
+              provider: 'azurerm'
+              command: 'plan'
+              workingDirectory: '$(System.DefaultWorkingDirectory)/main'
+              environmentServiceNameAzureRM: 'manya-spn'
+  - stage: ManualValidation
+    displayName: ManualValidation
+    pool: server
+    jobs:
+      - job: ManualValidation
+        displayName: ManualValidation
+        steps:
+          - task: ManualValidation@1
+            inputs:
+              notifyUsers: 'deepak83s143@gmail.com'
+  - stage: InfraCreation
+    displayName:  InfraCreation
+    # condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+    jobs:
+      - job: InfraCreation
+        displayName: InfraCreation
+        steps:
+          - task: TerraformTask@5
+            displayName: Pre_Creation_Init
+            inputs:
+              provider: 'azurerm'
+              command: 'init'
+              workingDirectory: '$(System.DefaultWorkingDirectory)/main'
+              backendServiceArm: 'manya-spn'
+              backendAzureRmResourceGroupName: 'mademi-rg'
+              backendAzureRmStorageAccountName: 'mademistg1'
+              backendAzureRmContainerName: 'mdmstatefiles'
+              backendAzureRmKey: 'assignement3.terraform.tfstate'
+          - task: TerraformTask@5
+            displayName: "Infra Creation"
+            inputs:
+              provider: 'azurerm'
+              command: 'apply'
+              workingDirectory: '$(System.DefaultWorkingDirectory)/main'
+              commandOptions: '--auto-approve'
+              environmentServiceNameAzureRM: 'manya-spn'
+
+
+
